@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Share an idea · FANG-TECH_INNOVATIVE{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="eyebrow">CONTRIBUTE TO THE FUTURE</div><h1>Share your idea</h1><p>Every meaningful innovation begins with a question or possibility.</p></section>
+<form class="form-panel" method="post">
+<label>Idea title<input name="title" maxlength="140" required placeholder="Give your idea a clear title"></label>
+<label>Technology category<select name="category" required><option value="">Choose a category</option>{% for c in ['Artificial Intelligence','Robotics','Cybersecurity','Clean Technology','Education','Health Technology','Space Technology','Biotechnology','Other'] %}<option>{{ c }}</option>{% endfor %}</select></label>
+<label>Short summary<input name="summary" maxlength="300" required placeholder="Describe the idea in one or two sentences"></label>
+<label>Full description<textarea name="description" rows="7" required placeholder="What problem does it address? How might it work?"></textarea></label>
+<button class="button primary">Submit idea</button>
+</form>
+{% endblock %}

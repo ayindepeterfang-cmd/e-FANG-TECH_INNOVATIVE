@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Explore ideas · FANG-TECH_INNOVATIVE{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="eyebrow">COMMUNITY THINKING</div><h1>Explore ideas</h1><p>Discover concepts, join discussions, and find inspiration.</p></section>
+<form class="search" method="get"><input name="q" value="{{ term }}" placeholder="Search ideas or categories"><button class="button primary">Search</button></form>
+<div class="card-grid">
+{% for idea in ideas %}
+<article class="idea-card"><span class="tag">{{ idea.category }}</span><h3><a href="{{ url_for('idea_detail', idea_id=idea.id) }}">{{ idea.title }}</a></h3><p>{{ idea.summary }}</p><small>By {{ idea.author.username }} · {{ idea.status }}</small></article>
+{% else %}<p>No ideas found. Try another search or share the first idea.</p>{% endfor %}
+</div>
+{% endblock %}

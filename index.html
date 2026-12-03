@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">A GLOBAL TECHNOLOGY COMMUNITY</div>
+  <h1>Ideas today.<br><span>Innovations tomorrow.</span></h1>
+  <p class="lead">A place to share bold ideas, explore emerging technologies, learn together, and help shape a better future.</p>
+  <div class="actions"><a class="button primary" href="{{ url_for('ideas') }}">Explore ideas</a><a class="button secondary" href="{{ url_for('new_idea') }}">Submit an idea</a></div>
+  <div class="hero-note"><span class="pulse"></span> Discover · Define · Design · Develop · Validate · Deploy & Evolve</div>
+</section>
+<section class="stats"><div><strong>{{ idea_count }}</strong><span>Community ideas</span></div><div><strong>6</strong><span>Innovation stages</span></div><div><strong>∞</strong><span>Possibilities</span></div></section>
+<section class="section-head"><div><div class="eyebrow">THE COMMUNITY</div><h2>Explore what’s possible</h2></div><a href="{{ url_for('ideas') }}">View all ideas →</a></section>
+<div class="card-grid">
+{% for idea in latest %}
+  <article class="idea-card"><span class="tag">{{ idea.category }}</span><h3><a href="{{ url_for('idea_detail', idea_id=idea.id) }}">{{ idea.title }}</a></h3><p>{{ idea.summary }}</p><small>Shared by {{ idea.author.username }} · {{ idea.status }}</small></article>
+{% else %}
+  <article class="idea-card empty"><h3>Your idea could be first.</h3><p>Share a technology concept and start a conversation with the community.</p><a href="{{ url_for('register') }}">Join and contribute →</a></article>
+{% endfor %}
+</div>
+<section class="workflow"><div class="eyebrow">FROM POSSIBILITY TO IMPACT</div><h2>Our six-stage innovation framework</h2><div class="stage-grid">
+{% for n, name, desc in [(1,'Discover','Understand people, needs, and opportunities.'),(2,'Define','Frame the problem and desired outcome.'),(3,'Design','Explore concepts and shape a solution.'),(4,'Develop','Build and improve a working solution.'),(5,'Validate','Test assumptions and learn from feedback.'),(6,'Deploy & Evolve','Launch, measure impact, and keep improving.')] %}
+<div class="stage"><span>0{{ n }}</span><h3>{{ name }}</h3><p>{{ desc }}</p></div>
+{% endfor %}
+</div></section>
+{% endblock %}

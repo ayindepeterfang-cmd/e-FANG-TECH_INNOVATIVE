@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Learn · FANG-TECH_INNOVATIVE{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="eyebrow">KEEP EXPLORING</div><h1>Learn what’s next</h1><p>Start exploring technology fields that are changing how we live and work.</p></section>
+<div class="card-grid">{% for title, desc in resources %}<article class="idea-card"><span class="tag">LEARNING PATH</span><h3>{{ title }}</h3><p>{{ desc }}</p></article>{% endfor %}</div>
+{% endblock %}

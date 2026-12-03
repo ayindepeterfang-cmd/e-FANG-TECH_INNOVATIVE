@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} · FANG-TECH_INNOVATIVE{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="eyebrow">JOIN THE COMMUNITY</div><h1>{{ mode }}</h1><p>Connect with people who are curious about what technology can make possible.</p></section>
+<form class="form-panel narrow" method="post">
+{% if mode == 'Create account' %}<label>Username<input name="username" required maxlength="40"></label>{% endif %}
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Password<input type="password" name="password" required minlength="8" autocomplete="{{ 'new-password' if mode == 'Create account' else 'current-password' }}"></label>
+<button class="button primary">{{ mode }}</button>
+<p class="muted">{% if mode == 'Create account' %}Already a member? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New here? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p>
+</form>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Admin review · FANG-TECH_INNOVATIVE{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="eyebrow">COMMUNITY STEWARDSHIP</div><h1>Idea review</h1><p>Update the review stage for community submissions.</p></section>
+{% for idea in ideas %}<article class="idea-card admin-row"><div><span class="tag">{{ idea.category }}</span><h3>{{ idea.title }}</h3><p>{{ idea.summary }}</p></div><form method="post" action="{{ url_for('update_status', idea_id=idea.id) }}"><select name="status">{% for s in ['Submitted','Reviewing','Selected','Archived'] %}<option selected="{{ 'selected' if idea.status == s else '' }}">{{ s }}</option>{% endfor %}</select><button class="button secondary">Update</button></form></article>{% else %}<p>No submissions yet.</p>{% endfor %}
+{% endblock %}

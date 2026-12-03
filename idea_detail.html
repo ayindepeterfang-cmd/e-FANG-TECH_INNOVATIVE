@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ idea.title }} · FANG-TECH_INNOVATIVE{% endblock %}
+{% block content %}
+<section class="page-intro"><span class="tag">{{ idea.category }}</span><h1>{{ idea.title }}</h1><p>{{ idea.summary }}</p><small>Shared by {{ idea.author.username }} · {{ idea.status }}</small></section>
+<article class="detail-panel"><p class="preline">{{ idea.description }}</p></article>
+<section class="comments"><h2>Discussion ({{ idea.comments|length }})</h2>
+{% for comment in idea.comments %}<div class="comment"><b>{{ comment.author.username }}</b><p>{{ comment.body }}</p></div>{% else %}<p>No comments yet. Start the discussion.</p>{% endfor %}
+{% if current_user.is_authenticated %}<form method="post" class="form-panel"><label>Add a comment<textarea name="body" rows="3" required placeholder="Share a constructive thought"></textarea></label><button class="button primary">Post comment</button></form>{% else %}<p><a href="{{ url_for('login') }}">Sign in</a> to join the discussion.</p>{% endif %}
+</section>
+{% endblock %}
